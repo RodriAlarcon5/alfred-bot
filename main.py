@@ -31,7 +31,8 @@ CIUDADES = {
     "10": "Medellín",
     "11": "Cartagena",
     "12": "Villahermosa",
-    "13": "Morelia"
+    "13": "Morelia",
+    "14": "Colima"
 }
 
 CATEGORIAS = {
@@ -61,7 +62,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     await update.message.reply_text(
         "Hola, soy *Alfred* 🤖, estaré ayudándote a recibir tus screenshots. ¡Gracias por tu tiempo! 🙌\n\n"
         "Vamos a comenzar. Por favor selecciona la *ciudad donde vives* escribiendo el número correspondiente:\n\n"
-        "1. Ciudad de México\n2. Guadalajara\n3. Monterrey\n4. Puebla\n5. Chihuahua\n6. Ciudad Juárez\n7. Hermosillo\n8. Saltillo\n9. Mérida\n10. Medellín\n11. Cartagena\n12. Villahermosa\n13. Morelia",
+        "1. Ciudad de México\n2. Guadalajara\n3. Monterrey\n4. Puebla\n5. Chihuahua\n6. Ciudad Juárez\n7. Hermosillo\n8. Saltillo\n9. Mérida\n10. Medellín\n11. Cartagena\n12. Villahermosa\n13. Morelia\n14. Colima",
         parse_mode="Markdown"
     )
     return SELECCION_CIUDAD
@@ -138,7 +139,7 @@ async def recibir_imagen(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         elif ciudad_actual in {"Medellín", "Cartagena"}:
             # Grupo de Colombia
             await context.bot.send_photo(chat_id=CO_GROUP_ID, photo=foto.file_id, caption=caption)
-        elif ciudad_actual in {"Villahermosa", "Morelia"}:
+        elif ciudad_actual in {"Villahermosa", "Morelia", "Colima"}:
             # Grupo compartido para Villahermosa / Morelia
             await context.bot.send_photo(chat_id=VM_GROUP_ID, photo=foto.file_id, caption=caption)
         else:
