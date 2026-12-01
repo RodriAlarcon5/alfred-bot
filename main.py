@@ -9,8 +9,10 @@ from telegram.ext import (
 # --- Utilidad: /GroupID ---
 async def group_id(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     chat = update.effective_chat
-    await update.message.reply_text(f"Chat type: {chat.type}
-Chat ID: {chat.id}")
+    await update.message.reply_text(
+        f"Chat type: {chat.type}
+Chat ID: {chat.id}"
+    )
 # --- Fin utilidad ---
 
 # Estados de conversación
@@ -245,3 +247,4 @@ if __name__ == "__main__":
 
     logging.info("✅ Alfred está corriendo en Render (sin asyncio.run).")
     application.run_polling()
+``)
