@@ -33,7 +33,8 @@ CIUDADES = {
     "12": "Villahermosa",
     "13": "Morelia",
     "14": "Colima",
-    "15": "Veracruz"
+    "15": "Veracruz",
+    "16": "Carmen"
 }
 
 CATEGORIAS = {
@@ -56,7 +57,7 @@ EXTRA_GROUP_ID = int(os.getenv("EXTRA_GROUP_ID", "-1002624521213"))  # Desglose/
 CJ_GROUP_ID = -1002979170948  # Grupo compartido para Ciudad Juárez / Saltillo / Hermosillo / Mérida
 CO_GROUP_ID = -1003272190804  # Grupo compartido para Medellín / Cartagena
 VM_GROUP_ID = -1003851780405  # Grupo compartido para Villahermosa / Morelia / Colima
-VERACRUZ_GROUP_ID = -1005719471189  # Grupo para Veracruz
+VERACRUZ_GROUP_ID = -1005719471189  # Grupo para Veracruz / Carmen
 INTERNAL_GROUP_ID = -5012598605  # Grupo interno para Ciudad de México Mkt Intl
 
 # Funciones del bot
@@ -64,7 +65,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     await update.message.reply_text(
         "Hola, soy *Alfred* 🤖, estaré ayudándote a recibir tus screenshots. ¡Gracias por tu tiempo! 🙌\n\n"
         "Vamos a comenzar. Por favor selecciona la *ciudad donde vives* escribiendo el número correspondiente:\n\n"
-        "1. Ciudad de México\n2. Guadalajara\n3. Monterrey\n4. Puebla\n5. Chihuahua\n6. Ciudad Juárez\n7. Hermosillo\n8. Saltillo\n9. Mérida\n10. Medellín\n11. Cartagena\n12. Villahermosa\n13. Morelia\n14. Colima\n15. Veracruz",
+        "1. Ciudad de México\n2. Guadalajara\n3. Monterrey\n4. Puebla\n5. Chihuahua\n6. Ciudad Juárez\n7. Hermosillo\n8. Saltillo\n9. Mérida\n10. Medellín\n11. Cartagena\n12. Villahermosa\n13. Morelia\n14. Colima\n15. Veracruz\n16. Carmen",
         parse_mode="Markdown"
     )
     return SELECCION_CIUDAD
@@ -144,8 +145,8 @@ async def recibir_imagen(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         elif ciudad_actual in {"Villahermosa", "Morelia", "Colima"}:
             # Grupo compartido para Villahermosa / Morelia / Colima
             await context.bot.send_photo(chat_id=VM_GROUP_ID, photo=foto.file_id, caption=caption)
-        elif ciudad_actual == "Veracruz":
-            # Grupo para Veracruz
+        elif ciudad_actual in {"Veracruz", "Carmen"}:
+            # Grupo para Veracruz / Carmen
             await context.bot.send_photo(chat_id=VERACRUZ_GROUP_ID, photo=foto.file_id, caption=caption)
         else:
             # Enviar al grupo principal
